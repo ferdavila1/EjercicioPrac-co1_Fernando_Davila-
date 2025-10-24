@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: content">
+<body>
+<section>
+    <h2>Libros</h2>
+    <a th:href="@{/libros/nuevo}">Agregar libro</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="l : ${libros}">
+                <td th:text="${l.id}"></td>
+                <td th:text="${l.title}"></td>
+                <td th:text="${l.author}"></td>
+                <td th:text="${l.category}"></td>
+                <td>
+                    <a th:href="@{/libros/editar/{id}(id=${l.id})}">Editar</a> |
+                    <a th:href="@{/libros/eliminar/{id}(id=${l.id})}" onclick="return confirm('¿Eliminar libro?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

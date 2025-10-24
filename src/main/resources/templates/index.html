@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: content">
+<body>
+<section>
+    <h2>Bienvenido a la Biblioteca</h2>
+    <p>Explora nuestros libros y encuentra tu próxima lectura favorita.</p>
+
+    <div class="video-container">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/WRz2MxhAdJo" title="Lectura" allowfullscreen></iframe>
+    </div>
+
+    <h3>Agregar un nuevo libro</h3>
+    <form th:action="@{/libros/guardar}" th:object="${newBook}" method="post">
+        <input type="text" th:field="*{title}" placeholder="Título" required />
+        <input type="text" th:field="*{author}" placeholder="Autor" />
+        <input type="text" th:field="*{category}" placeholder="Categoría" />
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h3>Lista de libros</h3>
+    <ul>
+        <li th:each="b : ${books}">
+            <span th:text="${b.title}">Título</span> — 
+            <span th:text="${b.author}">Autor</span> — 
+            <span th:text="${b.category}">Categoría</span>
+        </li>
+    </ul>
+</section>
+</body>
+</html>
